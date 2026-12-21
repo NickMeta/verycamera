@@ -19,15 +19,17 @@ assets/img/           images (team photo, favicon)
 
 ## Placeholders to replace
 
-- Client logos (the "Logo" boxes)
-- Film tiles: titles, challenges and images (marked "Template", images from Unsplash under the Unsplash License)
-- Founder background lines, number of years, photo caption (place, year)
-- Email, phone, studio address
+- Client logos (client names are text for now; check which logos may be shown)
+- Phone number, if wanted
 - The contact form does not send anything yet
 
-## Template image credits (Unsplash License)
+## Films
 
-- Tractor at sunset – Naeem Ad
-- Woman in factory – EqualStock
-- Woman by window – Eric Soubeyrand de Saint Prix
-- Scientist with microscope – National Cancer Institute
+- Uniqlo – Together for Tokyo (YouTube boXXfnJQSbg), thumbnail in assets/img/uniqlo.jpg
+- VIDZIT x Ardian – Annual general meetings (Vimeo 1245769985), thumbnail in assets/img/ardian.jpg
+
+Both play in place on the live site when the play button is clicked.
+
+## B-Mærket
+
+Official badge from the B-Mærket agency logo pack: assets/img/bmaerket-badge.svg
