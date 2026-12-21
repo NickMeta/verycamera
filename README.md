@@ -19,7 +19,7 @@ assets/img/           images (team photo, favicon)
 
 ## Placeholders to replace
 
-- Client logos (client names are text for now; check which logos may be shown)
+- Client logos: Stena Line, JM and Ardian are still text. Add their SVGs to assets/img/logos/ and swap the <span> for an <img> in src/page.html
 - Phone number, if wanted
 - The contact form does not send anything yet
 
@@ -33,3 +33,7 @@ Both play in place on the live site when the play button is clicked.
 ## B-Mærket
 
 Official badge from the B-Mærket agency logo pack: assets/img/bmaerket-badge.svg
+
+## Client logos
+
+assets/img/logos/: Volvo, IKEA and Uniqlo from Simple Icons (CC0); BBC, Bloomberg and Liseberg from Wikimedia Commons. Shown in one grey tone via CSS.

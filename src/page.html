@@ -157,6 +157,7 @@ p{margin:0}
 .film .meta b{color:var(--sun);font-weight:600}
 .film h3{font-size:clamp(26px,2.8vw,40px);margin-top:8px}
 .film p{color:var(--mist);margin-top:10px;max-width:46ch}
+.film p.credit{font-size:14.5px;color:var(--ash);margin-top:8px}
 @media (max-width:820px){.fgrid{grid-template-columns:1fr}}
 </style>
 <section class="films" id="films">
@@ -187,9 +188,10 @@ p{margin:0}
           <span class="dur">3:20</span>
         </div>
         <div>
-          <div class="meta"><b>VIDZIT × Ardian</b><span>Event film</span><span>Three days</span></div>
+          <div class="meta"><b>Ardian</b><span>Event film</span><span>Three days</span></div>
           <h3>Annual general meetings</h3>
           <p>Challenge: talks, interviews and b-roll filmed in parallel for three days with a minimal team. Three-camera interviews run by one person.</p>
+          <p class="credit">Produced &amp; edited by VIDZIT France. Verycamera was the Swedish production company.</p>
         </div>
       </article>
     </div>
@@ -199,14 +201,16 @@ p{margin:0}
 <style>
 .trust{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding-block:26px}
 .trust .wrap{display:flex;align-items:baseline;gap:16px 40px;flex-wrap:wrap}
-.names{display:flex;flex-wrap:wrap;gap:8px 28px;font-family:var(--display);font-weight:600;font-size:clamp(16px,1.6vw,20px);letter-spacing:.06em;text-transform:uppercase;color:#6b6862}
-.trust .note{flex-basis:100%;font-size:13px;color:var(--ash)}
+.trust .wrap{align-items:center}
+.logos{display:flex;flex-wrap:wrap;align-items:center;gap:18px 40px}
+.logos img{width:auto;max-width:150px;filter:brightness(0) invert(.55);opacity:.95;transition:filter .25s}
+.logos img:hover{filter:brightness(0) invert(.9)}
+.logos span{font-family:var(--display);font-weight:600;font-size:20px;letter-spacing:.06em;text-transform:uppercase;color:#8c8c8c}
 </style>
 <div class="trust">
   <div class="wrap">
     <p class="eyebrow">We have been behind the camera for</p>
-    <div class="names"><span>Volvo</span><span>IKEA</span><span>Uniqlo</span><span>Stena Line</span><span>Liseberg</span><span>JM</span><span>Ardian</span><span>BBC</span><span>Bloomberg</span></div>
-    <p class="note">Draft: client names to be replaced by approved logos.</p>
+    <div class="logos"><img src="assets/img/logos/volvo.svg" alt="Volvo" style="height:34px" loading="lazy"><img src="assets/img/logos/ikea.svg" alt="IKEA" style="height:30px" loading="lazy"><img src="assets/img/logos/uniqlo.svg" alt="Uniqlo" style="height:34px" loading="lazy"><span>Stena Line</span><img src="assets/img/logos/liseberg.svg" alt="Liseberg" style="height:28px" loading="lazy"><span>JM</span><span>Ardian</span><img src="assets/img/logos/bbc.svg" alt="BBC" style="height:24px" loading="lazy"><img src="assets/img/logos/bloomberg.svg" alt="Bloomberg" style="height:22px" loading="lazy"></div>
   </div>
 </div>
 
@@ -373,8 +377,8 @@ figcaption{display:flex;justify-content:space-between;gap:16px;padding-top:14px;
       </ul>
     </div>
     <figure>
-      <div class="pimg"><img src="assets/img/team-bw.jpg" alt="Nicklas and Michael on location by a lake with a cinema camera" width="1600" height="1202" loading="lazy"></div>
-      <figcaption><span>Nicklas &amp; Michael on location</span><span>Stockholm · Gothenburg</span></figcaption>
+      <div class="pimg"><img src="assets/img/team-bw.jpg" alt="Nicklas and Michael with a cinema camera and zoom lens in the equipment room" width="1600" height="1200" loading="lazy"></div>
+      <figcaption><span>Nicklas &amp; Michael</span><span>Stockholm · Gothenburg</span></figcaption>
     </figure>
   </div>
 </section>

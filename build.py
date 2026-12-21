@@ -36,6 +36,6 @@ if "--preview" in sys.argv:
               'the team and a contact form. Similar to a production company homepage.">\n')
     h = head.replace("</title>", "</title>\n" + search, 1)
     prev = page(h, body.replace("{{EMBED}}", "off"))
-    prev = re.sub(r"assets/img/[\w.-]+", inline, prev)
+    prev = re.sub(r"assets/img/[\w./-]+\.(?:svg|jpg|png)", inline, prev)
     out.write_text(prev, encoding="utf-8")
     print("wrote", out, len(prev))
