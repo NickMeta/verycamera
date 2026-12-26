@@ -140,7 +140,7 @@ p{margin:0}
 .films .top{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(24px,3vw,40px)}
 .films .top .lede{max-width:44ch}
 .fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.film{display:grid;gap:16px}
+.film{display:grid;gap:16px;align-content:start}
 .player{position:relative;aspect-ratio:16/9;max-width:100%;background:var(--graphite);border:1px solid var(--line);overflow:hidden;isolation:isolate}
 .player img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.06) brightness(.72);transition:filter .5s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
 .player:hover img{filter:grayscale(0) brightness(.85);transform:scale(1.03)}
@@ -178,7 +178,7 @@ p{margin:0}
         <div>
           <div class="meta"><b>Uniqlo</b><span>Brand campaign</span><span>Stockholm Olympic Stadium</span></div>
           <h3>Together for Tokyo</h3>
-          <p>Challenge: a whole campaign with athletes in one day, while the client and agency in Japan couldn't be on set. Three parallel teams and a live stream to Tokyo.</p>
+          <p>Challenge: a whole campaign with athletes in one day, while the client and agency in Japan couldn't be on set. Three parallel teams and a live stream to Japan.</p>
         </div>
       </article>
       <article class="film">
@@ -210,7 +210,7 @@ p{margin:0}
 <div class="trust">
   <div class="wrap">
     <p class="eyebrow">We have been behind the camera for</p>
-    <div class="logos"><img src="assets/img/logos/volvo.svg" alt="Volvo" style="height:34px" loading="lazy"><img src="assets/img/logos/ikea.svg" alt="IKEA" style="height:30px" loading="lazy"><img src="assets/img/logos/uniqlo.svg" alt="Uniqlo" style="height:34px" loading="lazy"><span>Stena Line</span><img src="assets/img/logos/liseberg.svg" alt="Liseberg" style="height:28px" loading="lazy"><span>JM</span><span>Ardian</span><img src="assets/img/logos/bbc.svg" alt="BBC" style="height:24px" loading="lazy"><img src="assets/img/logos/bloomberg.svg" alt="Bloomberg" style="height:22px" loading="lazy"></div>
+    <div class="logos"><img src="assets/img/logos/volvo.svg" alt="Volvo" style="height:34px" loading="lazy"><img src="assets/img/logos/ikea.svg" alt="IKEA" style="height:30px" loading="lazy"><img src="assets/img/logos/uniqlo.svg" alt="Uniqlo" style="height:34px" loading="lazy"><span>Stena Line</span><img src="assets/img/logos/liseberg.svg" alt="Liseberg" style="height:28px" loading="lazy"><span>JM</span><img src="assets/img/logos/ardian.svg" alt="Ardian" style="height:15px" loading="lazy"><img src="assets/img/logos/bbc.svg" alt="BBC" style="height:24px" loading="lazy"><img src="assets/img/logos/bloomberg.svg" alt="Bloomberg" style="height:22px" loading="lazy"></div>
   </div>
 </div>
 
@@ -400,6 +400,8 @@ form{display:grid;gap:18px}
 .field input:focus,.field textarea:focus{outline:0;border-bottom-color:var(--sun)}
 .field textarea{min-height:120px;resize:vertical}
 .ok{border:1px solid var(--sun);padding:18px 20px;color:var(--mist)}
+.ok a{color:var(--white);text-decoration:underline;text-underline-offset:3px}
+.hp{position:absolute;left:-9999px}
 .ok b{color:var(--sun);font-family:var(--display);text-transform:uppercase;letter-spacing:.1em}
 @media (max-width:900px){.contact .wrap{grid-template-columns:1fr}}
 </style>
@@ -414,13 +416,14 @@ form{display:grid;gap:18px}
         <div><b>Studio</b>Runslingan 7A, 187 72 Täby · working in Stockholm and Gothenburg</div>
       </div>
     </div>
-    <form id="form" novalidate>
+    <form id="form">
       <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" type="text" autocomplete="name"></div>
       <div class="field"><label for="f-co">Company</label><input id="f-co" name="company" type="text" autocomplete="organization"></div>
-      <div class="field"><label for="f-mail">Email</label><input id="f-mail" name="email" type="email" autocomplete="email"></div>
-      <div class="field"><label for="f-ch">What is the challenge? One sentence is enough</label><textarea id="f-ch" name="challenge"></textarea></div>
-      <div><button class="btn sun" type="submit">Send</button></div>
-      <div class="ok" id="ok" hidden><b>Thank you.</b> We'll get back to you within 24 hours. (Draft: the form doesn't send anything yet.)</div>
+      <div class="field"><label for="f-mail">Email</label><input id="f-mail" name="email" type="email" autocomplete="email" required></div>
+      <div class="field"><label for="f-ch">What is the challenge? One sentence is enough</label><textarea id="f-ch" name="challenge" required></textarea></div>
+      <div class="hp" aria-hidden="true"><label for="f-web">Leave this empty</label><input id="f-web" name="_gotcha" type="text" tabindex="-1" autocomplete="off"></div>
+      <div><button class="btn sun" id="send" type="submit">Send</button></div>
+      <div class="ok" id="ok" role="status" hidden></div>
     </form>
   </div>
 </section>
@@ -514,7 +517,43 @@ document.addEventListener('click', e => {
   const selText = () => { const r = document.createRange(); r.selectNodeContents(document.getElementById('mail')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); };
   if (navigator.clipboard?.writeText) navigator.clipboard.writeText(b.dataset.copy).then(done, selText); else selText();
 });
-document.getElementById('form').addEventListener('submit', e => { e.preventDefault(); document.getElementById('ok').hidden = false; });
+/* FORM_URL: paste the form service's endpoint here. FORM_KEY: only if the service wants an access key.
+   While FORM_URL is empty the form opens the visitor's email app with the message filled in. */
+const FORM_URL = '', FORM_KEY = '', MAIL = 'info@verycam.se';
+const form = document.getElementById('form'), ok = document.getElementById('ok'), send = document.getElementById('send');
+if (!FORM_URL) send.textContent = 'Send by email';
+const say = (title, text, link) => {
+  const b = document.createElement('b'); b.textContent = title;
+  ok.replaceChildren(b, ' ' + text);
+  if (link) { const a = document.createElement('a'); a.href = link; a.textContent = MAIL; ok.append(' ', a); }
+  ok.hidden = false;
+};
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const d = new FormData(form);
+  if (d.get('_gotcha')) return;
+  const val = k => String(d.get(k) || '').trim();
+  const subject = 'Our challenge' + (val('company') ? ' – ' + val('company') : '');
+  const body = `${val('challenge')}\n\n${[val('name'), val('company'), val('email')].filter(Boolean).join('\n')}`;
+  const mailto = `mailto:${MAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  if (!FORM_URL) {
+    location.href = mailto;
+    say('One step left.', 'Your email app should open with the message filled in. Press send there and we reply within 24 hours. Nothing opened? Write to', mailto);
+    return;
+  }
+  d.append('subject', subject);
+  if (FORM_KEY) d.append('access_key', FORM_KEY);
+  send.disabled = true;
+  try {
+    const r = await fetch(FORM_URL, {method: 'POST', body: d, headers: {Accept: 'application/json'}});
+    if (!r.ok) throw new Error(r.status);
+    form.reset();
+    say('Thank you.', "We'll get back to you within 24 hours.");
+  } catch (err) {
+    say('That did not go through.', 'Your text is still here. Please try again, or write to', mailto);
+  }
+  send.disabled = false;
+});
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>

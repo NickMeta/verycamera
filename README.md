@@ -19,9 +19,9 @@ assets/img/           images (team photo, favicon)
 
 ## Placeholders to replace
 
-- Client logos: Stena Line, JM and Ardian are still text. Add their SVGs to assets/img/logos/ and swap the <span> for an <img> in src/page.html
+- Client logos: Stena Line and JM are still text. Add their SVGs to assets/img/logos/ and swap the <span> for an <img> in src/page.html
 - Phone number, if wanted
-- The contact form does not send anything yet
+- Contact form: opens the visitor's email app for now. To send directly from the page, set FORM_URL (and FORM_KEY if needed) near the end of src/page.html
 
 ## Films
 
