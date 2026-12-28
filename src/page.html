@@ -490,6 +490,11 @@ figcaption{display:flex;justify-content:space-between;gap:16px;padding-top:14px;
 .foot .word{font-size:16px}
 .foot .mark{width:28px;height:28px}
 .foot .bm{width:150px}
+.nlc-site{display:inline-flex;align-items:center;gap:.5em;min-height:44px;font-size:14px;letter-spacing:0;text-transform:none;text-decoration:none;color:inherit;opacity:.82;transition:opacity .2s}
+.nlc-site img{display:block;width:24px;height:24px;transition:transform .25s}
+.nlc-site:hover{opacity:1}.nlc-site:hover img{transform:scale(1.12)}.nlc-site:active img{transform:scale(.94)}
+.nlc-site:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:4px}
+@media(prefers-reduced-motion:reduce){.nlc-site img{transition:none}}
 </style>
 <footer class="foot">
   <div class="wrap">
@@ -500,6 +505,7 @@ figcaption{display:flex;justify-content:space-between;gap:16px;padding-top:14px;
     <span>Story-driven films for brands</span>
     <span>Org.nr 559047-9621</span>
     <img class="bm" src="assets/img/bmaerket-badge.svg" alt="B-Mærket Certified Agency" width="150" height="48">
+    <a class="nlc-site" href="https://www.nicklaskarpaty.com" target="_blank" rel="nofollow noopener" aria-label="Site by Nordic Light">Site by <img src="assets/img/site-by-n.svg" width="24" height="24" alt="" loading="lazy"></a>
   </div>
 </footer>
 
